@@ -10,7 +10,7 @@ def run_app(tmp_path):
     """
     Factory fixture. Returns a callable that:
       - writes input_data as JSON to a temp file
-      - invokes `python -m src.main --input <path> --output <path>`
+      - invokes `python -m moment.main --input <path> --output <path>`
       - returns (output_path, CompletedProcess) for assertions
     """
     def _run(
@@ -21,7 +21,7 @@ def run_app(tmp_path):
         output_dir.mkdir()
 
         cmd = [
-            sys.executable, "-m", "src.main",
+            sys.executable, "-m", "moment.main",
             str(input_path),
             "--output", str(output_dir),
         ]

@@ -1,11 +1,11 @@
-import json
+﻿import json
 
 import pytest
 
-from src.metamodel.merger import UnreachableClassError, merge_meta_models
-from src.metamodel.parser.meta_model_parser import parse_meta_model
-from src.metameta.m_m_m_classes import Association
-from src.shared.structure import structure_data
+from moment.metamodel.merger import UnreachableClassError, merge_meta_models
+from moment.metamodel.parser.meta_model_parser import parse_meta_model
+from moment.metameta.m_m_m_classes import Association
+from moment.shared.structure import structure_data
 
 
 def test_repeated_submodel_reference_is_merged_once(tmp_path):
@@ -139,3 +139,4 @@ def test_reachability_follows_compositions_and_inheritance_only(tmp_path):
 
     with pytest.raises(UnreachableClassError, match="ReferenceOnly"):
         merge_meta_models(parsed_model, model_path, import_mode="merge")
+

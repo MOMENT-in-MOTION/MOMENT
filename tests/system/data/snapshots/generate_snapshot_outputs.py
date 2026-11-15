@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import sys
 from pathlib import Path
@@ -7,12 +7,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.metamodel.codegenerator.codegenerator import generate_meta_model_api
-from src.metamodel.codegenerator.formatter import get_formatter
-from src.metamodel.merger import merge_meta_models
-from src.metamodel.parser.meta_model_parser import parse_meta_model
-from src.shared.load_json_as_dict import load_json_as_dict
-from src.shared.structure import structure_data
+from moment.metamodel.codegenerator.codegenerator import generate_meta_model_api
+from moment.metamodel.codegenerator.formatter import get_formatter
+from moment.metamodel.merger import merge_meta_models
+from moment.metamodel.parser.meta_model_parser import parse_meta_model
+from moment.shared.load_json_as_dict import load_json_as_dict
+from moment.shared.structure import structure_data
 
 OUT_DIR = Path(__file__).resolve().parent
 JSON_DIR = OUT_DIR / "test_jsons"
@@ -83,3 +83,4 @@ for json_name, overrides in {
         encoding="utf-8",
     )
     print(f"wrote {path.stem}_class_code.py and {path.stem}_enum_code.py")
+

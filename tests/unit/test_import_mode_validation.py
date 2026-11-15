@@ -1,8 +1,8 @@
-import pytest
+﻿import pytest
 
-from src.metamodel.parser.meta_model_parser import parse_meta_model
-from src.metamodel.codegenerator.codegenerator import generate_meta_model_api
-from src.metamodel.codegenerator.formatter.formatter_factory import get_formatter
+from moment.metamodel.parser.meta_model_parser import parse_meta_model
+from moment.metamodel.codegenerator.codegenerator import generate_meta_model_api
+from moment.metamodel.codegenerator.formatter.formatter_factory import get_formatter
 from tests.unit.utils.setup_desciptors import DEFAULT_CONFIG, make_grouped_import_model
 
 
@@ -137,7 +137,7 @@ def test_import_mode_resolves_local_model_targets():
 
     parsed = parse_meta_model(meta_model, import_mode="import")
     merged = __import__(
-        "src.metamodel.merger", fromlist=["merge_meta_models"]
+        "moment.metamodel.merger", fromlist=["merge_meta_models"]
     ).merge_meta_models(
         parsed,
         __import__("pathlib").Path("modelle_JSON/import_example.json"),
@@ -228,3 +228,4 @@ def test_generate_meta_model_api_groups_module_imports_for_import_mode():
     assert "from models.person import Driver, Person" in generated["class_code"]
     assert "_owner: Person" in generated["class_code"]
     assert "_driver: Driver" in generated["class_code"]
+

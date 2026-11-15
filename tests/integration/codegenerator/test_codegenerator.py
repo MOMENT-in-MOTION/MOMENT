@@ -1,9 +1,9 @@
-from pathlib import Path
+﻿from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import pytest
 
-from src.metameta.m_m_m_classes import (
+from moment.metameta.m_m_m_classes import (
     MetaModel,
     MetaClass,
     MetaEnum,
@@ -14,10 +14,10 @@ from src.metameta.m_m_m_classes import (
     Multiplicity
 )
 
-from src.metamodel.codegenerator.codegenerator import (
+from moment.metamodel.codegenerator.codegenerator import (
     generate_meta_model_api
 )
-from src.metamodel.codegenerator.formatter import get_formatter
+from moment.metamodel.codegenerator.formatter import get_formatter
 
 
 @pytest.fixture
@@ -117,3 +117,4 @@ class TestCodeGeneratorIntegration:
             assert "enum_code" in result
             assert isinstance(result["class_code"], str)
             assert isinstance(result["enum_code"], str)
+

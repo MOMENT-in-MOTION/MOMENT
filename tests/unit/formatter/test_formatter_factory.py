@@ -1,8 +1,8 @@
-import pytest
+﻿import pytest
 
-from src.metamodel.codegenerator.formatter.formatter_factory import get_formatter
-from src.metamodel.codegenerator.formatter.snake_case_formatter import SnakeCaseFormatter
-from src.metamodel.codegenerator.formatter.camel_case_formatter import CamelCaseFormatter
+from moment.metamodel.codegenerator.formatter.formatter_factory import get_formatter
+from moment.metamodel.codegenerator.formatter.snake_case_formatter import SnakeCaseFormatter
+from moment.metamodel.codegenerator.formatter.camel_case_formatter import CamelCaseFormatter
 
 
 class TestGetFormatter:
@@ -27,6 +27,7 @@ class TestGetFormatter:
             get_formatter("")
 
     def test_raises_for_wrong_casing(self):
-        """Format matching is case-sensitive — 'Snake_Case' is not a registered key."""
+        """Format matching is case-sensitive â€” 'Snake_Case' is not a registered key."""
         with pytest.raises(ValueError):
             get_formatter("Snake_Case")
+

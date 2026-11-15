@@ -1,6 +1,6 @@
-import pytest
+﻿import pytest
 
-from src.metamodel.codegenerator.formatter.camel_case_formatter import CamelCaseFormatter
+from moment.metamodel.codegenerator.formatter.camel_case_formatter import CamelCaseFormatter
 from tests.unit.utils.setup_desciptors import make_class, make_enum, make_field
 
 
@@ -32,3 +32,4 @@ class TestCamelCaseFormatter:
         enum = make_enum(options={"optionOne": "valueOne"})
         formatter.visit_enum(enum)
         assert "OPTION_ONE" in enum.options
+

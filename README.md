@@ -19,7 +19,13 @@ uv sync --no-dev
 MOMENT is executable via the command line:
 
 ```bash
-python -m src.main <path-to-metamodel> [OPTIONS]
+python -m moment.main <path-to-metamodel> [OPTIONS]
+```
+
+Or using the installed command (after `pip install -e .`):
+
+```bash
+moment <path-to-metamodel> [OPTIONS]
 ```
 
 The metamodel must be a `.json` file.
@@ -35,7 +41,7 @@ The metamodel must be a `.json` file.
 | Option                        | Description                                                                                       |
 |-------------------------------|---------------------------------------------------------------------------------------------------|
 | `-o`, `--output <path>`       | Output directory for generated files (default: `project-root/output/`)                            |
-| `-c`, `--config <path>`       | API configuration JSON file (default: `src/api_config.json` in the project)                       |
+| `-c`, `--config <path>`       | API configuration JSON file (default: `moment/api_config.json` in the project)                    |
 | `-v`, `--verbose`             | Enables debug-level logging; defaults to info level                                                |
 
 ### Examples
@@ -43,13 +49,13 @@ The metamodel must be a `.json` file.
 Generate Python API code from a metamodel:
 
 ```bash
-python -m src.main path/to/metamodel.json
+python -m moment.main path/to/metamodel.json
 ```
 
 Use a different API configuration file with `--config`:
 
 ```bash
-python -m src.main path/to/metamodel.json --config path/to/api_config.json
+python -m moment.main path/to/metamodel.json --config path/to/api_config.json
 ```
 
 ## Testing
@@ -71,13 +77,13 @@ python -m pytest tests/codegenerator/test_codegenerator.py -v
 Run tests with coverage report:
 
 ```bash
-python -m pytest --cov=src
+python -m pytest --cov=moment
 ```
 
 Generate HTML coverage report:
 
 ```bash
-python -m pytest --cov=src --cov-report=html
+python -m pytest --cov=moment --cov-report=html
 ```
 
 View the HTML report by opening `htmlcov/index.html` in your browser.
@@ -87,7 +93,7 @@ View the HTML report by opening `htmlcov/index.html` in your browser.
 This project uses pylint for code quality checks. Run pylint on the source and test files:
 
 ```bash
-python -m pylint src/ tests/
+python -m pylint moment/ tests/
 ```
 
 ## API Configuration
@@ -232,7 +238,7 @@ Generate API pages and build the HTML site:
 
 ```bash
 cd docs
-sphinx-apidoc --implicit-namespaces --force --maxdepth 2 --templatedir source/_templates/apidoc -o source ../src
+sphinx-apidoc --implicit-namespaces --force --maxdepth 2 --templatedir source/_templates/apidoc -o source ../moment
 sphinx-build -b html source build/html
 ```
 

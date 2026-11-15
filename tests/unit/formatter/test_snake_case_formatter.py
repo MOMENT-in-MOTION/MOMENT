@@ -1,6 +1,6 @@
-import pytest
+﻿import pytest
 
-from src.metamodel.codegenerator.formatter.snake_case_formatter import SnakeCaseFormatter
+from moment.metamodel.codegenerator.formatter.snake_case_formatter import SnakeCaseFormatter
 from tests.unit.utils.setup_desciptors import make_class, make_enum, make_field
 
 
@@ -57,3 +57,4 @@ class TestSnakeCaseFormatter:
         formatter.visit_enum(enum)
         assert "OPTION_ONE" in enum.options
         assert enum.options["OPTION_ONE"] == "VALUE_ONE"
+

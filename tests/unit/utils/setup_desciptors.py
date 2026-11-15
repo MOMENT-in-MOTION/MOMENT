@@ -1,8 +1,8 @@
-# disable error: Too many positional arguments
+﻿# disable error: Too many positional arguments
 # pylint: disable=R0917
 
-from src.metameta.m_m_m_classes import Multiplicity
-from src.metamodel.codegenerator.mapper import (
+from moment.metameta.m_m_m_classes import Multiplicity
+from moment.metamodel.codegenerator.mapper import (
     ClassDescriptor,
     FieldDescriptor,
     EnumDescriptor,
@@ -89,3 +89,4 @@ def make_enum(name: str = "my_enum", options: dict | None = None) -> EnumDescrip
         enum_name=name,
         options=options or {"option_one": "value_one", "option_two": "value_two"},
     )
+

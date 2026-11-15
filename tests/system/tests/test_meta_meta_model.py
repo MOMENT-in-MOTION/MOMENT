@@ -1,4 +1,4 @@
-import ast
+﻿import ast
 import dataclasses
 from enum import Enum
 from pathlib import Path
@@ -10,9 +10,9 @@ import pytest
 from tests.system.utils.run_app import run_app
 # ignore import error as the imported classes are used for comparison with the generated classes
 # pylint: disable=W0614, W0401
-from src.metameta.m_m_m_classes import *
+from moment.metameta.m_m_m_classes import *
 
-META_META_MODEL = Path("src/metameta/meta_meta_model.json")
+META_META_MODEL = Path("moment/metameta/meta_meta_model.json")
 CONFIG = Path("tests/system/data/configs/meta_meta_model_config.json")
 
 
@@ -95,3 +95,4 @@ class TestMetaMetaModel:
                 f"Members mismatch for enum {name}: "
                 f"generated={sorted(generated)}, expected={sorted(expected)}"
             )
+
