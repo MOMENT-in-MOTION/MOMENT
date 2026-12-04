@@ -2,6 +2,8 @@
 
 ## Installation
 
+Python 3.12 or newer is required.
+
 Install the required dependencies using [uv](https://docs.astral.sh/uv/):
 
 ```bash
@@ -19,7 +21,7 @@ uv sync --no-dev
 MOMENT is executable via the command line:
 
 ```bash
-python -m src.main <path-to-metamodel> [OPTIONS]
+uv run python -m src.main <path-to-metamodel> [OPTIONS]
 ```
 
 The metamodel must be a `.json` file.
@@ -43,13 +45,13 @@ The metamodel must be a `.json` file.
 Generate Python API code from a metamodel:
 
 ```bash
-python -m src.main path/to/metamodel.json
+uv run python -m src.main path/to/metamodel.json
 ```
 
 Use a different API configuration file with `--config`:
 
 ```bash
-python -m src.main path/to/metamodel.json --config path/to/api_config.json
+uv run python -m src.main path/to/metamodel.json --config path/to/api_config.json
 ```
 
 ## API Configuration
@@ -75,6 +77,10 @@ The generated API can be customized by modifying the configuration file located 
     "SerializationFormat": [
         "json",
         "xml"
+    ],
+    "DeserializationFormat": [
+        "json",
+        "xml"
     ]
 }
 ```
@@ -91,30 +97,35 @@ Enable or disable the automatic creation of class methods using:
 
 Each accepts a string value of either "true" or "false".
 
+`SerializationFormat` and `DeserializationFormat` each accept a list of
+supported formats (`"json"` and/or `"xml"`). Deserialization is disabled when
+`DeserializationFormat` is omitted, `null`, or empty, and requires
+`GenerateConstructors` to be `"true"`.
+
 ##### Getters  
 Getters will be generated following a template like so:
 ```python
-def  get_test(self) -> Test:
-"""Generated getter for _test"""
-if  self._test  is  None:
-raise  ValueError("Field '_test' has not been initialized.")
-return  self._test
+    def get_test(self) -> Test:
+        """Generated getter for _test"""
+        if self._test is None:
+            raise ValueError("Field '_test' has not been initialized.")
+        return self._test
 ```
 ##### Setters
 Setters will be generated following a template like so:
 ```python
-def  set_test(self, value: Test) -> None:
-"""
-Generated setter for _test
+    def set_test(self, value: Test) -> None:
+        """
+        Generated setter for _test
 
-Args:
-value: The new value to assign to the "_test" attribute
-"""
-if  not  isinstance(value, Test):
-raise  TypeError(
-f"Expected 'Test' for '_test', got {type(value).__name__!r}"
-)
-self._test  =  value
+        Args:
+            value: The new value to assign to the "_test" attribute
+        """
+        if not isinstance(value, Test):
+            raise TypeError(
+                f"Expected 'Test' for '_test', got {type(value).__name__!r}"
+            )
+        self._test = value
 ```
 ##### Constructors
 Constructors will be generated following a template like so:
@@ -143,9 +154,8 @@ Has-Functions will be generated following a template like so:
             return False
         return True
 ```
-##### StrictPrivacy
-
-adds leading underscores to fields. Can be configured to use double underscore with `UseDoubleUnderscore`
+##### `StrictPrivacy` prefixes generated fields with an underscore. Set
+`UseDoubleUnderscore` to `"true"` to use two leading underscores instead.
 
 #### Naming Convention
 
@@ -168,7 +178,7 @@ The `ImportMode` setting controls how the metamodel resolver handles imports and
 - Imports are specified as Python module names (e.g., `"customer_service.models"`)
 - Does NOT merge external submodels (assumes they're provided as installed Python packages)
 - Local classes/enums within the model are still resolved
-- External module imports remain unresolved by design (will be imported at runtime)
+- External targets are emitted as Python imports in generated code and must be importable at runtime
 - **Example import_link:** `"customer_service.models"` or `"models.customer"`
 
 **Error Handling:** If you see error messages about mismatched import modes, verify that your metamodel's `import_link` values match your configured `ImportMode`:
@@ -180,7 +190,7 @@ The `ImportMode` setting controls how the metamodel resolver handles imports and
 - `AllowUnreachableClasses` - permits classes not reachable from root class ("true" or "false")
 - `RelativeImports` - generates relative imports in output code ("true" or "false")
 - `Inheritance` - inheritance strategy: `"native"` or `"manual"`
-- `ExplicitTypeSafety` - enforces strict type hints ("true" or "false")
+- `ExplicitTypeSafety` - generates runtime type checks in constructors and setters ("true" or "false")
 - `UseDoubleUnderscore` - uses double underscore for private attributes ("true" or "false")
 
 ## Metamodel Structure
@@ -192,28 +202,48 @@ When authoring your JSON metamodel, use the `import_link` field to reference ext
 **For merge mode (file-based submodels):**
 ```json
 {
-  "name": "Order",
-  "associations": [
+  "name": "OrderModel",
+  "classes": [
     {
-      "name": "customer",
-      "target": "Customer",
-      "import_link": "models/customer.json"
+      "name": "Order",
+      "attributes": [],
+      "associations": [
+        {
+          "name": "customer",
+          "target": "Customer",
+          "multiplicity": "[1]",
+          "association_type": "REFERENCE",
+          "import_link": "models/customer.json"
+        }
+      ],
+      "inherits": []
     }
-  ]
+  ],
+  "enums": []
 }
 ```
 
 **For import mode (Python module references):**
 ```json
 {
-  "name": "Order",
-  "associations": [
+  "name": "OrderModel",
+  "classes": [
     {
-      "name": "customer",
-      "target": "Customer",
-      "import_link": "customer_service.models"
+      "name": "Order",
+      "attributes": [],
+      "associations": [
+        {
+          "name": "customer",
+          "target": "Customer",
+          "multiplicity": "[1]",
+          "association_type": "REFERENCE",
+          "import_link": "customer_service.models"
+        }
+      ],
+      "inherits": []
     }
-  ]
+  ],
+  "enums": []
 }
 ```
 
@@ -223,39 +253,54 @@ In `import` mode, you can reference both local and external targets:
 
 ```json
 {
-  "name": "Order",
-  "associations": [
+  "name": "OrderModel",
+  "classes": [
     {
-      "name": "items",
-      "target": "OrderItem",
-      "association_type": "COMPOSITION"
-      // No import_link: OrderItem is defined locally in this model
+      "name": "Order",
+      "attributes": [],
+      "associations": [
+        {
+          "name": "items",
+          "target": "OrderItem",
+          "multiplicity": "[0..*]",
+          "association_type": "COMPOSITION"
+        },
+        {
+          "name": "customer",
+          "target": "Customer",
+          "multiplicity": "[1]",
+          "association_type": "REFERENCE",
+          "import_link": "customer_service.models"
+        }
+      ],
+      "inherits": []
     },
     {
-      "name": "customer",
-      "target": "Customer",
-      "import_link": "customer_service.models"
-      // With import_link: Customer comes from external module
+      "name": "OrderItem",
+      "attributes": [],
+      "associations": [],
+      "inherits": []
     }
-  ]
+  ],
+  "enums": []
 }
 ```
 
-Local references (without `import_link`) are automatically resolved within the model.
-External module references remain unresolved and will be imported at runtime.
+The `items` target is defined locally because it has no `import_link`. The
+`customer` target is external and is emitted as a Python import.
 
 ## Testing
 
 Run all tests using pytest:
 
 ```bash
-python -m pytest
+uv run python -m pytest
 ```
 
 Run a specific test file:
 
 ```bash
-python -m pytest tests/codegenerator/test_codegenerator.py -v
+uv run python -m pytest tests/integration/codegenerator/test_codegenerator.py -v
 ```
 
 ### Code Coverage
@@ -263,13 +308,13 @@ python -m pytest tests/codegenerator/test_codegenerator.py -v
 Run tests with coverage report:
 
 ```bash
-python -m pytest --cov=src
+uv run python -m pytest --cov=src
 ```
 
 Generate HTML coverage report:
 
 ```bash
-python -m pytest --cov=src --cov-report=html
+uv run python -m pytest --cov=src --cov-report=html
 ```
 
 View the HTML report by opening `htmlcov/index.html` in your browser.
@@ -279,7 +324,7 @@ View the HTML report by opening `htmlcov/index.html` in your browser.
 This project uses pylint for code quality checks. Run pylint on the source and test files:
 
 ```bash
-python -m pylint src/ tests/
+uv run python -m pylint src/ tests/
 ```
 
 ## Documentation (Developers)

@@ -17,11 +17,11 @@ Usage: A Model made to describe Meta-Models as a group, usually focused on the c
 Notable Examples: Our Parser runs on a Meta-Meta-Model.
 
 ## Term: API  
-Usage: A library of functions and Objects, that form the basis for codeing work with a particular model. It is to be understood as a view on the model in question.  
-Notable Examples: Our Parser outputs APIs
+Usage: A library of functions and objects that provides a way to work with a particular model. It is a view on the model in question.
+Notable Examples: MOMENT's code generator produces Python APIs from parsed metamodels.
 
 ## Term: Parser  
-Usage: Software component that reads JSON views of models and generates an internal representation Based on them
+Usage: A software component that reads JSON views of models and produces an internal representation from them.
 
 ## Term: Merger  
 Usage: Software component that works in conjunction with the parser to add Secondary Models onto the existing initial parsed representation
@@ -90,10 +90,6 @@ Usage: class association in which one class is seen as a part of another, like f
 
 ## Term: Reference 
 Usage: class association in which both classes are seen as distinct things that still need each other to function, like a cat and it#s feeding spot.
-
-## Term: [PRIMARY TERM GOES HERE]  
-Usage: [Term Usage goes here]  
-Notable Examples: [If Applicable Notable Examples of term use go here]
 
 # Glossary-Template
 
